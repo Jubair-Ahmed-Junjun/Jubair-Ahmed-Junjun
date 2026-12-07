@@ -1,39 +1,52 @@
 <div align="center">
 
-# Jubair Ahmed Junjun
+# ◈ JUBAIR AHMED JUNJUN ◈
 
-**Data Analyst · MSc Data Intelligence · ML & Full-Stack Developer**  
-London, UK · Data Analyst at **Techmart**
+**Data Analyst · MSc Data Intelligence · Machine Learning & Full-Stack Engineer**  
+📍 London, UK · **Techmart**
 
-[Portfolio](https://jubairahmedjunjun.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/) · [Springer Publication](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12) · [Resume](https://drive.google.com/file/d/1Jrpi2roOCiKXFHH42sglymVxugXchWxX/view?usp=sharing) · [Email](mailto:jubair.ahmed.junjun@gmail.com)
+<br />
+
+[![Live AI Interface](https://img.shields.io/badge/⚡_Launch_AI_&_Deep_Thought_Interface-0F172A?style=for-the-badge&logoColor=38BDF8)](https://jubair-ahmed-junjun.github.io/Jubair-Ahmed-Junjun/)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-1D4ED8?style=for-the-badge)](https://jubairahmedjunjun.netlify.app/)
+[![Springer](https://img.shields.io/badge/🔬_Springer_Paper-D97706?style=for-the-badge)](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12)
+[![Resume](https://img.shields.io/badge/📄_Resume-059669?style=for-the-badge)](https://drive.google.com/file/d/1Jrpi2roOCiKXFHH42sglymVxugXchWxX/view?usp=sharing)
+[![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/)
 
 </div>
 
 ---
 
-### ✨ Highlights
+### 🧠 AI Deep Thought Stream
 
-* **Data & ML:** MSc Data Intelligence (Canterbury Christ Church University) & B.Sc. (Hons) CSE; published researcher in MRI brain tumor classification and physiological emotion detection (`ml-algo`, `face-recognition-web-app`)
-* **Full-Stack & Core CS:** React, Node.js, Express, MongoDB, PHP, Laravel, ASP.NET, and Java (`eshop-app`, `telemedicineapp`, `datastructure-and-algorithm`)
-* **Experience:** Data Analyst at Techmart (London); former Junior Programmer at Mass Group and developer intern at HELPY_MOTO
-
-<!-- AI_HIGHLIGHT:START -->
-> **AI Summary:** *Synthesizing data analytics, deep learning, and full-stack engineering across production and research projects.*
-<!-- AI_HIGHLIGHT:END -->
-```[cite: 1, 3]
+<!-- AI_DEEP_THOUGHT:START -->
+> **Deep Thought Synthesis:** *Bridging clinical & physiological signal modeling with scalable full-stack software—turning complex data into clear, defensible decisions.*
+<!-- AI_DEEP_THOUGHT:END -->
 
 ---
 
-### 2. Real AI Automation Workflow (`.github/workflows/ai-highlight.yml`)
+### 🗂️ Matrix Overview
 
-This workflow actually calls an **LLM (`gpt-4o-mini` via GitHub Models)** using `GITHUB_TOKEN`, reads your recent GitHub repo activity + background, and rewrites the `<!-- AI_HIGHLIGHT:START -->` line automatically on a schedule or manual trigger:
+| Dimension | Profile & Repository Signals |
+| :--- | :--- |
+| **Role & Study** | Data Analyst @ Techmart (London) · MSc Data Intelligence (Canterbury Christ Church) · B.Sc. CSE |
+| **AI & Research** | Transfer Learning (MRI Brain Tumor) · CNN-LSTM (Physiological Emotion) · `face-recognition-web-app` · `ml-algo` |
+| **Engineering** | React · Node.js · Express · MongoDB · PHP · Laravel · `eshop-app` · `telemedicineapp` · `datastructure-and-algorithm` |
+| **Beyond Code** | Iron Man ⚡ · Food 🍜 · Travel ✈️ |
+```[cite: 1, 2, 3]
+
+---
+
+### 2. Automated Deep Thought Workflow (`.github/workflows/deep-thought.yml`)
+
+This workflow runs a **reasoning-style AI prompt** (`gpt-4o-mini` via GitHub Models using `GITHUB_TOKEN`) that first analyzes your repositories, data/ML background, and research themes, then distills a crisp **Deep Thought Synthesis** into `README.md` automatically:
 
 ```yaml
-name: AI Profile Highlight
+name: AI Deep Thought Sync
 
 on:
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "0 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,14 +54,11 @@ permissions:
   models: read
 
 jobs:
-  update-ai-highlight:
+  deep-thought:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Generate highlight with GitHub Models AI
-        env:
+      - uses: actions/checkout@v4
+      - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: Jubair-Ahmed-Junjun
         run: |
@@ -58,31 +68,33 @@ jobs:
           token = os.environ["GITHUB_TOKEN"]
           user = os.environ["GH_USER"]
 
-          gh_req = urllib.request.Request(
-              f"https://api.github.com/users/{user}/repos?per_page=15&sort=updated",
+          req = urllib.request.Request(
+              f"https://api.github.com/users/{user}/repos?per_page=20&sort=updated",
               headers={
                   "Authorization": f"Bearer {token}",
                   "Accept": "application/vnd.github+json",
-                  "User-Agent": "ai-profile-highlight"
+                  "User-Agent": "ai-deep-thought"
               }
           )
-          repos = json.loads(urllib.request.urlopen(gh_req, timeout=20).read().decode())
-          repo_names = [r["name"] for r in repos if not r.get("fork")][:6]
+          repos = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
+          top_repos = [r["name"] for r in repos if not r.get("fork")][:6]
 
           prompt = (
-              "Write ONE sharp, professional single-sentence summary (max 20 words, no hashtags, no emojis) "
-              "for Jubair Ahmed Junjun: Data Analyst at Techmart in London, MSc Data Intelligence, "
-              f"researcher in medical imaging/ML, and full-stack/ML developer with repos: {', '.join(repo_names)}."
+              "Think step-by-step internally about how Jubair Ahmed Junjun's profile connects: "
+              "(1) Data Analyst in London & MSc Data Intelligence, "
+              "(2) Deep learning research (MRI transfer learning, CNN-LSTM emotion detection), and "
+              f"(3) Full-stack & ML repos ({', '.join(top_repos)}). "
+              "Output ONLY ONE insightful, refined sentence (16-24 words, no emojis, no hashtags, no bullet points)."
           )
 
           payload = {
               "model": "gpt-4o-mini",
               "messages": [
-                  {"role": "system", "content": "You write concise, executive-grade developer profile highlights."},
+                  {"role": "system", "content": "You reason carefully and output a single sharp synthesis sentence."},
                   {"role": "user", "content": prompt}
               ],
-              "max_tokens": 60,
-              "temperature": 0.6
+              "max_tokens": 80,
+              "temperature": 0.7
           }
 
           ai_req = urllib.request.Request(
@@ -94,22 +106,19 @@ jobs:
               }
           )
           res = json.loads(urllib.request.urlopen(ai_req, timeout=25).read().decode("utf-8"))
-          ai_text = res["choices"][0]["message"]["content"].strip().strip('"')
+          thought = res["choices"][0]["message"]["content"].strip().strip('"')
 
           with open("README.md", "r", encoding="utf-8") as f:
-              content = f.read()
+              md = f.read()
 
-          start_marker = "<!-- AI_HIGHLIGHT:START -->"
-          end_marker = "<!-- AI_HIGHLIGHT:END -->"
-          if start_marker in content and end_marker in content and ai_text:
-              new_block = f"{start_marker}\n> **AI Summary:** *{ai_text}*\n{end_marker}"
-              updated = content.split(start_marker)[0] + new_block + content.split(end_marker)[1]
+          start, end = "<!-- AI_DEEP_THOUGHT:START -->", "<!-- AI_DEEP_THOUGHT:END -->"
+          if start in md and end in md and thought:
+              block = f"{start}\n> **Deep Thought Synthesis:** *{thought}*\n{end}"
+              md = md.split(start)[0] + block + md.split(end)[1]
               with open("README.md", "w", encoding="utf-8") as f:
-                  f.write(updated)
+                  f.write(md)
           EOF
-
-      - name: Commit updated README
-        run: |
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || (git add README.md && git commit -m "chore: refresh AI profile highlight" && git push)
+          git diff --quiet || (git add README.md && git commit -m "chore(ai): update deep thought synthesis" && git push)
