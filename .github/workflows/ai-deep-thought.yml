@@ -1,3 +1,11 @@
+
+---
+
+### 2. Automated Deep Thought Workflow (`.github/workflows/deep-thought.yml`)
+
+This workflow runs a **reasoning-style AI prompt** (`gpt-4o-mini` via GitHub Models using `GITHUB_TOKEN`) that first analyzes your repositories, data/ML background, and research themes, then distills a crisp **Deep Thought Synthesis** into `README.md` automatically:
+
+```yaml
 name: AI Deep Thought Sync
 
 on:
