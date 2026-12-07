@@ -8,9 +8,7 @@
 <br />
 
 [![Live AI Interface](https://img.shields.io/badge/⚡_Launch_AI_&_Deep_Thought_Interface-0F172A?style=for-the-badge&logoColor=38BDF8)](https://jubair-ahmed-junjun.github.io/Jubair-Ahmed-Junjun/)
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-1D4ED8?style=for-the-badge)](https://jubairahmedjunjun.netlify.app/)
-[![Springer](https://img.shields.io/badge/🔬_Springer_Paper-D97706?style=for-the-badge)](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12)
-[![Resume](https://img.shields.io/badge/📄_Resume-059669?style=for-the-badge)](https://drive.google.com/file/d/1Jrpi2roOCiKXFHH42sglymVxugXchWxX/view?usp=sharing)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-1D4ED8?style=for-the-badge)](https://jubairahmedjunjunuk.netlify.app/)
 [![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/)
 
 </div>
