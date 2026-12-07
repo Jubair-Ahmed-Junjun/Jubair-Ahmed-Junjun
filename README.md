@@ -1,35 +1,45 @@
 <div align="center">
 
-#  JUBAIR AHMED JUNJUN 
+<br />
 
-**Data Analyst · MSc Data Intelligence · Machine Learning & Full-Stack Engineer**  
-📍 London, UK · **Techmart**
+<!-- AUTO_HEADER:START -->
+# Jubair Ahmed Junjun
+
+<sub>`DATA ANALYST` · `MSC DATA INTELLIGENCE` · `ML & FULL-STACK`</sub>  
+<sub>London, UK · **Techmart**</sub>
 
 <br />
 
-[![Live AI Interface](https://img.shields.io/badge/⚡_Launch_AI_&_Deep_Thought_Interface-0F172A?style=for-the-badge&logoColor=38BDF8)](https://jubair-ahmed-junjun.github.io/Jubair-Ahmed-Junjun/)
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-1D4ED8?style=for-the-badge)](https://jubairahmedjunjunuk.netlify.app/)
-[![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/)
+[Portfolio](https://jubairahmedjunjun.netlify.app/) &nbsp;·&nbsp;
+[Interactive Studio](https://jubair-ahmed-junjun.github.io/Jubair-Ahmed-Junjun/) &nbsp;·&nbsp;
+[Springer](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12) &nbsp;·&nbsp;
+[Resume](https://drive.google.com/file/d/1Jrpi2roOCiKXFHH42sglymVxugXchWxX/view?usp=sharing) &nbsp;·&nbsp;
+[LinkedIn](https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/) &nbsp;·&nbsp;
+[Email](mailto:jubair.ahmed.junjun@gmail.com)
+<!-- AUTO_HEADER:END -->
+
+<br />
 
 </div>
 
 ---
 
-### 🧠 AI Deep Thought Stream
-
-<!-- AI_DEEP_THOUGHT:START -->
-> **Deep Thought Synthesis:** *Bridging clinical & physiological signal modeling with scalable full-stack software—turning complex data into clear, defensible decisions.*
-<!-- AI_DEEP_THOUGHT:END -->
+<!-- AUTO_AI_PULSE:START -->
+> ✦ **Current Note:** *Turning clinical and physiological data into calm, reliable full-stack software.*  
+> ✦ **Toolkit:** `Python` · `Transfer Learning` · `CNN-LSTM` · `React` · `Node` · `Laravel`
+<!-- AUTO_AI_PULSE:END -->
 
 ---
 
-### 🗂️ Matrix Overview
-
-| Dimension | Profile & Repository Signals |
+<!-- AUTO_REPOS:START -->
+| Selected Work | Focus |
 | :--- | :--- |
-| **Role & Study** | Data Analyst @ Techmart (London) · MSc Data Intelligence (Canterbury Christ Church) · B.Sc. CSE |
-| **AI & Research** | Transfer Learning (MRI Brain Tumor) · CNN-LSTM (Physiological Emotion) · `face-recognition-web-app` · `ml-algo` |
-| **Engineering** | React · Node.js · Express · MongoDB · PHP · Laravel · `eshop-app` · `telemedicineapp` · `datastructure-and-algorithm` |
-| **Beyond Code** | Iron Man ⚡ · Food 🍜 · Travel ✈️ |
-```[cite: 1, 2, 3]
+| **[`face-recognition-web-app`](https://github.com/Jubair-Ahmed-Junjun/face-recognition-web-app)** | Computer Vision · `Python` |
+| **[`ml-algo`](https://github.com/Jubair-Ahmed-Junjun/ml-algo)** | Applied Machine Learning · `Python` |
+| **[`eshop-app`](https://github.com/Jubair-Ahmed-Junjun/eshop-app)** | Full-Stack Commerce · `PHP / Laravel` |
+| **[`telemedicineapp`](https://github.com/Jubair-Ahmed-Junjun/telemedicineapp)** | Digital Health · `Web` |
+| **[`datastructure-and-algorithm`](https://github.com/Jubair-Ahmed-Junjun/datastructure-and-algorithm)** | Core Algorithms · `Java` |
+| **[Springer Chapter](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12)** | MRI & CNN-LSTM Research |
+<!-- AUTO_REPOS:END -->
 
+<br />
