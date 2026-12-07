@@ -1,6 +1,6 @@
 <div align="center">
 
-# ◈ JUBAIR AHMED JUNJUN ◈
+#  JUBAIR AHMED JUNJUN 
 
 **Data Analyst · MSc Data Intelligence · Machine Learning & Full-Stack Engineer**  
 📍 London, UK · **Techmart**
