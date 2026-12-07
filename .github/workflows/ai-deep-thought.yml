@@ -1,0 +1,80 @@
+name: AI Deep Thought Sync
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  deep-thought:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: Jubair-Ahmed-Junjun
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          user = os.environ["GH_USER"]
+
+          req = urllib.request.Request(
+              f"https://api.github.com/users/{user}/repos?per_page=20&sort=updated",
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "ai-deep-thought"
+              }
+          )
+          repos = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
+          top_repos = [r["name"] for r in repos if not r.get("fork")][:6]
+
+          prompt = (
+              "Think step-by-step internally about how Jubair Ahmed Junjun's profile connects: "
+              "(1) Data Analyst in London & MSc Data Intelligence, "
+              "(2) Deep learning research (MRI transfer learning, CNN-LSTM emotion detection), and "
+              f"(3) Full-stack & ML repos ({', '.join(top_repos)}). "
+              "Output ONLY ONE insightful, refined sentence (16-24 words, no emojis, no hashtags, no bullet points)."
+          )
+
+          payload = {
+              "model": "gpt-4o-mini",
+              "messages": [
+                  {"role": "system", "content": "You reason carefully and output a single sharp synthesis sentence."},
+                  {"role": "user", "content": prompt}
+              ],
+              "max_tokens": 80,
+              "temperature": 0.7
+          }
+
+          ai_req = urllib.request.Request(
+              "https://models.inference.ai.azure.com/chat/completions",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json"
+              }
+          )
+          res = json.loads(urllib.request.urlopen(ai_req, timeout=25).read().decode("utf-8"))
+          thought = res["choices"][0]["message"]["content"].strip().strip('"')
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              md = f.read()
+
+          start, end = "<!-- AI_DEEP_THOUGHT:START -->", "<!-- AI_DEEP_THOUGHT:END -->"
+          if start in md and end in md and thought:
+              block = f"{start}\n> **Deep Thought Synthesis:** *{thought}*\n{end}"
+              md = md.split(start)[0] + block + md.split(end)[1]
+              with open("README.md", "w", encoding="utf-8") as f:
+                  f.write(md)
+          EOF
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (git add README.md && git commit -m "chore(ai): update deep thought synthesis" && git push)
