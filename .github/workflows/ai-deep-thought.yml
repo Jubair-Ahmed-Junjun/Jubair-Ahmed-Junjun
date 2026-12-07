@@ -1,16 +1,8 @@
-
----
-
-### 2. Automated Deep Thought Workflow (`.github/workflows/deep-thought.yml`)
-
-This workflow runs a **reasoning-style AI prompt** (`gpt-4o-mini` via GitHub Models using `GITHUB_TOKEN`) that first analyzes your repositories, data/ML background, and research themes, then distills a crisp **Deep Thought Synthesis** into `README.md` automatically:
-
-```yaml
-name: AI Deep Thought Sync
+name: Profile & Career Sync
 
 on:
   schedule:
-    - cron: "0 10 * * *"
+    - cron: "0 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +10,7 @@ permissions:
   models: read
 
 jobs:
-  deep-thought:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,62 +19,134 @@ jobs:
           GH_USER: Jubair-Ahmed-Junjun
         run: |
           python3 - <<'EOF'
-          import json, os, urllib.request
+          import datetime, json, os, urllib.request
 
           token = os.environ["GITHUB_TOKEN"]
           user = os.environ["GH_USER"]
-
-          req = urllib.request.Request(
-              f"https://api.github.com/users/{user}/repos?per_page=20&sort=updated",
-              headers={
-                  "Authorization": f"Bearer {token}",
-                  "Accept": "application/vnd.github+json",
-                  "User-Agent": "ai-deep-thought"
-              }
-          )
-          repos = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
-          top_repos = [r["name"] for r in repos if not r.get("fork")][:6]
-
-          prompt = (
-              "Think step-by-step internally about how Jubair Ahmed Junjun's profile connects: "
-              "(1) Data Analyst in London & MSc Data Intelligence, "
-              "(2) Deep learning research (MRI transfer learning, CNN-LSTM emotion detection), and "
-              f"(3) Full-stack & ML repos ({', '.join(top_repos)}). "
-              "Output ONLY ONE insightful, refined sentence (16-24 words, no emojis, no hashtags, no bullet points)."
-          )
-
-          payload = {
-              "model": "gpt-4o-mini",
-              "messages": [
-                  {"role": "system", "content": "You reason carefully and output a single sharp synthesis sentence."},
-                  {"role": "user", "content": prompt}
-              ],
-              "max_tokens": 80,
-              "temperature": 0.7
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "profile-career-sync"
           }
 
-          ai_req = urllib.request.Request(
-              "https://models.inference.ai.azure.com/chat/completions",
-              data=json.dumps(payload).encode("utf-8"),
-              headers={
-                  "Authorization": f"Bearer {token}",
-                  "Content-Type": "application/json"
-              }
+          u = json.loads(urllib.request.urlopen(
+              urllib.request.Request(f"https://api.github.com/users/{user}", headers=headers), timeout=20
+          ).read().decode())
+
+          name = u.get("name") or "Jubair Ahmed Junjun"
+          bio = (u.get("bio") or "Data Analyst · MSc Data Intelligence · ML & Full-Stack").strip()
+          company = (u.get("company") or "Techmart").lstrip("@").strip()
+          location = (u.get("location") or "London, UK").strip()
+          blog = (u.get("blog") or "https://jubairahmedjunjun.netlify.app/").strip()
+          if blog and not blog.startswith("http"):
+              blog = "https://" + blog
+
+          repos_raw = json.loads(urllib.request.urlopen(
+              urllib.request.Request(f"https://api.github.com/users/{user}/repos?per_page=25&sort=pushed", headers=headers), timeout=20
+          ).read().decode())
+          repos = [r for r in repos_raw if not r.get("fork") and r.get("name") != user][:5]
+          langs = list(dict.fromkeys([r.get("language") for r in repos if r.get("language")] + ["Python", "ML", "React", "Laravel"]))[:6]
+
+          prompt = (
+              f"Write natural, human-sounding, first-person ('I', 'my') copy for {name} ({bio} at {company} in {location}). "
+              f"Recent repos: {[r['name'] for r in repos]}. Research: MRI tumor transfer learning & CNN-LSTM emotion detection. "
+              "Avoid buzzwords or mentioning AI/automation. Return STRICT JSON with:\n"
+              "- 'synthesis': 1 warm, grounded sentence (12-18 words, no emojis).\n"
+              "- 'overview_steps': array of 2 short, plain lines (max 12 words each).\n"
+              "- 'overview_reply': 1 natural first-person sentence (max 22 words).\n"
+              "- 'stack_steps': array of 2 short, plain lines (max 12 words each).\n"
+              "- 'stack_reply': 1 natural first-person sentence (max 22 words)."
           )
-          res = json.loads(urllib.request.urlopen(ai_req, timeout=25).read().decode("utf-8"))
-          thought = res["choices"][0]["message"]["content"].strip().strip('"')
+
+          ai = {
+              "synthesis": f"Turning {bio.lower()} at {company} into calm, reliable software.",
+              "overview_steps": [
+                  f"1. Current Role: {bio} at {company} ({location}).",
+                  "2. Approach: Combining practical data work with machine learning and web software."
+              ],
+              "overview_reply": f"I work at {company} in {location} ({bio}), pairing data intelligence with full-stack engineering.",
+              "stack_steps": [
+                  f"1. Everyday Tools: {', '.join(langs[:4])}.",
+                  f"2. Recent Projects: {', '.join(r['name'] for r in repos[:3])}."
+              ],
+              "stack_reply": f"I build across {', '.join(langs)}, focusing on clean data workflows and web applications."
+          }
+
+          try:
+              req = urllib.request.Request(
+                  "https://models.inference.ai.azure.com/chat/completions",
+                  data=json.dumps({
+                      "model": "gpt-4o-mini",
+                      "response_format": {"type": "json_object"},
+                      "messages": [
+                          {"role": "system", "content": "You write warm, natural, human-sounding developer bios in JSON."},
+                          {"role": "user", "content": prompt}
+                      ],
+                      "max_tokens": 300,
+                      "temperature": 0.5
+                  }).encode("utf-8"),
+                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+              )
+              parsed = json.loads(json.loads(urllib.request.urlopen(req, timeout=25).read().decode())["choices"][0]["message"]["content"])
+              if parsed.get("synthesis"):
+                  ai.update(parsed)
+          except Exception:
+              pass
+
+          today = datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y")
+          web_repos = [
+              {"name": r["name"], "url": r["html_url"], "description": r.get("description") or "Repository", "language": r.get("language") or "Code"}
+              for r in repos
+          ] + [{"name": "Springer Chapter", "url": "https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12", "description": "CNN-LSTM & MRI classification research", "language": "Research"}]
+
+          with open("profile-data.json", "w", encoding="utf-8") as f:
+              json.dump({
+                  "updated_at": today,
+                  "name": name,
+                  "bio": bio,
+                  "company": company,
+                  "location": location,
+                  "portfolio": blog,
+                  "repos": web_repos,
+                  "ai": ai
+              }, f, indent=2)
 
           with open("README.md", "r", encoding="utf-8") as f:
               md = f.read()
 
-          start, end = "<!-- AI_DEEP_THOUGHT:START -->", "<!-- AI_DEEP_THOUGHT:END -->"
-          if start in md and end in md and thought:
-              block = f"{start}\n> **Deep Thought Synthesis:** *{thought}*\n{end}"
-              md = md.split(start)[0] + block + md.split(end)[1]
-              with open("README.md", "w", encoding="utf-8") as f:
-                  f.write(md)
+          def swap(text, s, e, body):
+              return text.split(s)[0] + f"{s}\n{body}\n{e}" + text.split(e)[1] if s in text and e in text else text
+
+          header = (
+              f"# {name}\n\n"
+              f"<sub>`{bio.upper()}`</sub>  \n"
+              f"<sub>{location} · **{company}**</sub>\n\n<br />\n\n"
+              f"[Portfolio]({blog}) &nbsp;·&nbsp;\n"
+              f"[Interactive Studio](https://{user.lower()}.github.io/{user}/) &nbsp;·&nbsp;\n"
+              f"[Springer](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12) &nbsp;·&nbsp;\n"
+              f"[Resume](https://drive.google.com/file/d/1Jrpi2roOCiKXFHH42sglymVxugXchWxX/view?usp=sharing) &nbsp;·&nbsp;\n"
+              f"[LinkedIn](https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/) &nbsp;·&nbsp;\n"
+              f"[Email](mailto:jubair.ahmed.junjun@gmail.com)"
+          )
+
+          orbit = " · ".join(f"`{l}`" for l in langs)
+          pulse = f"> ✦ **Current Note:** *{ai['synthesis']}*  \n> ✦ **Toolkit:** {orbit}"
+
+          rows = "\n".join(
+              f"| **[`{r['name']}`]({r['html_url']})** | {r.get('description') or 'Repository'} · `{r.get('language') or 'Code'}` |"
+              for r in repos
+          ) + "\n| **[Springer Chapter](https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12)** | MRI & CNN-LSTM Research |"
+          table = "| Selected Work | Focus |\n| :--- | :--- |\n" + rows
+
+          md = swap(md, "<!-- AUTO_HEADER:START -->", "<!-- AUTO_HEADER:END -->", header)
+          md = swap(md, "<!-- AUTO_AI_PULSE:START -->", "<!-- AUTO_AI_PULSE:END -->", pulse)
+          md = swap(md, "<!-- AUTO_REPOS:START -->", "<!-- AUTO_REPOS:END -->", table)
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(md)
           EOF
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || (git add README.md && git commit -m "chore(ai): update deep thought synthesis" && git push)
+          git add README.md profile-data.json
+          git diff --cached --quiet || (git commit -m "chore: update profile note and selected work" && git push)
