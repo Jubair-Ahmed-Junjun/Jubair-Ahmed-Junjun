@@ -18,6 +18,12 @@ London, UK · Data Analyst at **Techmart**
 **Stack:** React, Node.js, Express, MongoDB, PHP, Laravel, Python, Machine Learning, Data Analysis  
 **Highlights:** MSc Data Intelligence · Published researcher on Springer · Building web & data projects
 
-<!-- AI_NOTE:START -->
-> 🤖 **AI Status:** Exploring data analytics, machine learning, and clean full-stack web builds.
-<!-- AI_NOTE:END -->
+### 🤖 AI Activity Visual
+
+<!-- AI_VISUAL:START -->
+![AI Activity Visual](./ai-pulse.svg)
+<!-- AI_VISUAL:END -->
+
+<!-- AI_SUMMARY:START -->
+> **AI Snapshot:** Focusing on data analytics, machine learning, and full-stack web development.
+<!-- AI_SUMMARY:END -->
