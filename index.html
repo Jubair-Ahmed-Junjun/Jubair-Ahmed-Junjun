@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junjun · AI & Deep Thought Interface</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      padding: 32px 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .app { width: 100%; max-width: 880px; }
+    .hero {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 { font-size: 1.6rem; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .workspace {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mode-switch { display: flex; gap: 8px; }
+    button.mode-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.6);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    button.mode-btn.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22));
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+    .input-row { display: flex; gap: 10px; margin-bottom: 18px; }
+    input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.75);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .run-btn {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #04101f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .trace {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: #c4b5fd;
+      line-height: 1.55;
+    }
+    .output {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .output strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <div>
+        <h1>Jubair Ahmed Junjun · AI &amp; Deep Thought</h1>
+        <p>Data Analyst @ Techmart (London) · MSc Data Intelligence · ML &amp; Full-Stack Engineer</p>
+      </div>
+      <div class="pill">● Deep Thought Engine Ready</div>
+    </div>
+
+    <div class="workspace">
+      <div class="controls">
+        <div class="mode-switch">
+          <button class="mode-btn active" id="deepBtn" onclick="setMode('deep')">🧠 Deep Thought Mode</button>
+          <button class="mode-btn" id="fastBtn" onclick="setMode('fast')">⚡ Fast Synthesis</button>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip" onclick="ask('How do ML research and full-stack apps connect in Junjun’s work?')">ML + Full-Stack Synthesis</span>
+        <span class="chip" onclick="ask('Summarize data analytics & MSc Data Intelligence strengths')">Data Intelligence Edge</span>
+        <span class="chip" onclick="ask('Highlight key repositories and research')">Repos &amp; Research</span>
+      </div>
+
+      <div class="input-row">
+        <input id="promptInput" type="text" placeholder="Ask a deep question about analytics, ML research, full-stack builds, or career trajectory..." />
+        <button class="run-btn" onclick="runQuery()">Synthesize</button>
+      </div>
+
+      <div class="trace" id="traceBox">
+        <strong>Reasoning Trace:</strong> Awaiting prompt — Deep Thought mode evaluates cross-domain signals across <em>Data Intelligence</em>, <em>Deep Learning (MRI / CNN-LSTM)</em>, and <em>Full-Stack Systems (MERN, Laravel, Python)</em>.
+      </div>
+
+      <div class="output" id="outputBox">
+        <strong>Synthesis:</strong> Select a prompt above or enter a question to inspect a multi-step analytical breakdown of Jubair Ahmed Junjun’s profile, research, and engineering repositories.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let mode = "deep";
+    const knowledge = [
+      {
+        keys: ["ml", "research", "full-stack", "stack", "connect", "bridge"],
+        steps: [
+          "1. Signal Extraction: Cross-referencing deep learning research (MRI brain tumor transfer learning, CNN-LSTM physiological emotion modeling) with web/application builds (face-recognition-web-app, ml-algo, eshop-app, telemedicineapp).",
+          "2. Trade-off Evaluation: Models only create real-world value when wrapped in reliable data pipelines and usable software interfaces.",
+          "3. Strategic Synthesis: Combines analytical rigor with end-to-end engineering execution."
+        ],
+        answer: "<strong>Deep Synthesis:</strong> Rather than treating machine learning and web engineering as separate silos, Junjun pairs analytical modeling (transfer learning, CNN-LSTM, computer vision) with full-stack development (React, Node.js, Express, MongoDB, PHP/Laravel) so intelligent models can live inside practical applications."
+      },
+      {
+        keys: ["data", "analyst", "msc", "intelligence", "techmart", "london"],
+        steps: [
+          "1. Credential & Role Mapping: Data Analyst at Techmart in London alongside an MSc in Data Intelligence (Canterbury Christ Church University) and B.Sc. (Hons) in CSE.",
+          "2. Analytical Lens: Emphasizes structured numeracy, empirical validation, and clear decision framing.",
+          "3. Impact Takeaway: Bridges statistical/data insight with technical implementation."
+        ],
+        answer: "<strong>Data Intelligence Edge:</strong> With an MSc in Data Intelligence and hands-on Data Analyst experience at Techmart in London, the focus is on turning noisy datasets and empirical patterns into clear, actionable decisions backed by strong software fundamentals."
+      },
+      {
+        keys: ["repo", "repositories", "project", "paper", "springer"],
+        steps: [
+          "1. Artifact Inventory: Reviewing face-recognition-web-app, ml-algo, eshop-app, telemedicineapp, datastructure-and-algorithm, and Springer research publications.",
+          "2. Pattern Recognition: Spans computer vision, classical/applied ML, e-commerce/healthcare web apps, and algorithmic foundations.",
+          "3. Summary: Demonstrates breadth across applied AI, software systems, and academic research."
+        ],
+        answer: "<strong>Repositories &amp; Research:</strong> Key artifacts include <code>face-recognition-web-app</code> and <code>ml-algo</code> for AI/vision, <code>eshop-app</code> and <code>telemedicineapp</code> for web applications, <code>datastructure-and-algorithm</code> for core CS foundations, and published research on MRI brain tumor classification and CNN-LSTM physiological emotion detection."
+      }
+    ];
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      document.getElementById("deepBtn").classList.toggle("active", mode === "deep");
+      document.getElementById("fastBtn").classList.toggle("active", mode === "fast");
+      runQuery();
+    }
+
+    function ask(text) {
+      document.getElementById("promptInput").value = text;
+      runQuery();
+    }
+
+    function runQuery() {
+      const q = (document.getElementById("promptInput").value || "How do ML research and full-stack apps connect in Junjun’s work?").toLowerCase();
+      const match = knowledge.find(item => item.keys.some(k => q.includes(k))) || knowledge[0];
+
+      document.getElementById("traceBox").style.display = mode === "deep" ? "block" : "none";
+      if (mode === "deep") {
+        document.getElementById("traceBox").innerHTML =
+          `<strong>Deep Thought Trace:</strong><br/>${match.steps.join("<br/>")}`;
+      }
+      document.getElementById("outputBox").innerHTML = match.answer;
+    }
+
+    runQuery();
+  </script>
+</body>
+</html>
