@@ -3,237 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Junjun · AI & Deep Thought Interface</title>
+  <title>Jubair Ahmed Junjun</title>
   <style>
     :root {
-      --bg: #070b14;
-      --panel: rgba(15, 23, 42, 0.78);
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #a855f7;
-      --emerald: #34d399;
+      --bg: #07090e;
+      --surface: rgba(15, 19, 28, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(125, 211, 252, 0.35);
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --accent: #7dd3fc;
+      --violet: #c4b5fd;
+      --mint: #6ee7b7;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16), transparent 42%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      padding: 32px 18px;
       display: flex;
       justify-content: center;
+      padding: 48px 20px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .app { width: 100%; max-width: 880px; }
-    .hero {
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+
+    .aura {
+      position: fixed;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.12), rgba(196, 181, 253, 0.07) 45%, transparent 72%);
+      filter: blur(40px);
+      pointer-events: none;
+      animation: breathe 9s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.07); }
+    }
+
+    .wrap { width: 100%; max-width: 720px; position: relative; z-index: 1; }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .status {
+      display: inline-flex;
       align-items: center;
-      gap: 16px;
-    }
-    .hero h1 { font-size: 1.6rem; letter-spacing: -0.02em; }
-    .hero p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
-    .pill {
-      padding: 7px 14px;
+      gap: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: var(--mint);
+      background: rgba(110, 231, 183, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--emerald);
-      font-size: 0.8rem;
-      font-weight: 600;
+      margin-bottom: 16px;
     }
-    .workspace {
-      background: var(--panel);
-      backdrop-filter: blur(14px);
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .links a:hover { color: var(--accent); }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
+      margin-bottom: 18px;
     }
-    .controls {
+
+    .bar {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 16px;
-      align-items: center;
-      justify-content: space-between;
     }
-    .mode-switch { display: flex; gap: 8px; }
-    button.mode-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
+
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    button {
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.6);
       color: var(--muted);
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    button.mode-btn.active {
-      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22));
-      color: var(--text);
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .chip {
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .chip:hover { border-color: var(--accent); color: #fff; }
-    .input-row { display: flex; gap: 10px; margin-bottom: 18px; }
+
+    button:hover { color: var(--text); border-color: var(--border-hover); }
+
+    button.active {
+      background: rgba(125, 211, 252, 0.12);
+      border-color: rgba(125, 211, 252, 0.4);
+      color: var(--accent);
+    }
+
+    .ask-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     input {
       flex: 1;
-      padding: 12px 15px;
-      border-radius: 12px;
+      background: rgba(7, 9, 14, 0.7);
       border: 1px solid var(--border);
-      background: rgba(2, 6, 23, 0.75);
+      border-radius: 12px;
+      padding: 11px 14px;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.2s;
     }
-    input:focus { border-color: var(--accent); }
-    .run-btn {
-      padding: 12px 20px;
-      border-radius: 12px;
+
+    input:focus { border-color: rgba(125, 211, 252, 0.45); }
+
+    .send {
+      background: var(--text);
+      color: #07090e;
+      font-weight: 600;
       border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #04101f;
-      font-weight: 700;
-      cursor: pointer;
+      border-radius: 12px;
+      padding: 0 18px;
     }
+
+    .send:hover { opacity: 0.9; color: #07090e; }
+
     .trace {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
-      color: #c4b5fd;
-      line-height: 1.55;
+      font-size: 0.82rem;
+      color: var(--violet);
+      background: rgba(196, 181, 253, 0.05);
+      border-left: 2px solid rgba(196, 181, 253, 0.45);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 12px;
+      line-height: 1.6;
     }
-    .output {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+
+    .reply {
+      font-size: 0.94rem;
       line-height: 1.65;
       color: #e2e8f0;
-      font-size: 0.95rem;
     }
-    .output strong { color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 10px;
+    }
+
+    .item {
+      display: block;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .item:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .item-name { color: var(--text); font-size: 0.88rem; font-weight: 500; }
+    .item-lang { color: var(--accent); font-size: 0.74rem; }
+    .item-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="hero">
-      <div>
-        <h1>Jubair Ahmed Junjun · AI &amp; Deep Thought</h1>
-        <p>Data Analyst @ Techmart (London) · MSc Data Intelligence · ML &amp; Full-Stack Engineer</p>
-      </div>
-      <div class="pill">● Deep Thought Engine Ready</div>
-    </div>
+  <div class="aura"></div>
 
-    <div class="workspace">
-      <div class="controls">
-        <div class="mode-switch">
-          <button class="mode-btn active" id="deepBtn" onclick="setMode('deep')">🧠 Deep Thought Mode</button>
-          <button class="mode-btn" id="fastBtn" onclick="setMode('fast')">⚡ Fast Synthesis</button>
+  <div class="wrap">
+    <header>
+      <div class="status"><span class="dot"></span><span id="syncText">Live Profile</span></div>
+      <h1 id="nameEl">Jubair Ahmed Junjun</h1>
+      <p class="subtitle" id="bioEl">Data Analyst · MSc Data Intelligence · ML &amp; Full-Stack · London, UK</p>
+      <nav class="links">
+        <a id="portfolioLink" href="https://jubairahmedjunjun.netlify.app/" target="_blank">Portfolio</a>
+        <a href="https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12" target="_blank">Springer</a>
+        <a href="https://drive.google.com/file/d/1Jrpi2roOCiKXFHH42sglymVxugXchWxX/view?usp=sharing" target="_blank">Resume</a>
+        <a href="https://www.linkedin.com/in/jubair-ahmed-junjun-4ab6a0177/" target="_blank">LinkedIn</a>
+        <a href="mailto:jubair.ahmed.junjun@gmail.com">Email</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <div class="bar">
+        <div class="pills">
+          <button id="deepBtn" class="active" onclick="setMode('deep')">✦ Detailed</button>
+          <button id="briefBtn" onclick="setMode('brief')">⚡ Short</button>
+        </div>
+        <div class="pills">
+          <button class="active" id="lens-overview" onclick="setLens('overview')">About</button>
+          <button id="lens-research" onclick="setLens('research')">Research</button>
+          <button id="lens-stack" onclick="setLens('stack')">Skills</button>
         </div>
       </div>
 
-      <div class="chips">
-        <span class="chip" onclick="ask('How do ML research and full-stack apps connect in Junjun’s work?')">ML + Full-Stack Synthesis</span>
-        <span class="chip" onclick="ask('Summarize data analytics & MSc Data Intelligence strengths')">Data Intelligence Edge</span>
-        <span class="chip" onclick="ask('Highlight key repositories and research')">Repos &amp; Research</span>
+      <div class="ask-row">
+        <input id="promptInput" type="text" placeholder="Ask about my work, research, or projects..." onkeydown="if(event.key==='Enter') askCustom()" />
+        <button class="send" onclick="askCustom()">Ask</button>
       </div>
 
-      <div class="input-row">
-        <input id="promptInput" type="text" placeholder="Ask a deep question about analytics, ML research, full-stack builds, or career trajectory..." />
-        <button class="run-btn" onclick="runQuery()">Synthesize</button>
-      </div>
+      <div class="trace" id="traceEl"></div>
+      <div class="reply" id="replyEl"></div>
+    </section>
 
-      <div class="trace" id="traceBox">
-        <strong>Reasoning Trace:</strong> Awaiting prompt — Deep Thought mode evaluates cross-domain signals across <em>Data Intelligence</em>, <em>Deep Learning (MRI / CNN-LSTM)</em>, and <em>Full-Stack Systems (MERN, Laravel, Python)</em>.
-      </div>
-
-      <div class="output" id="outputBox">
-        <strong>Synthesis:</strong> Select a prompt above or enter a question to inspect a multi-step analytical breakdown of Jubair Ahmed Junjun’s profile, research, and engineering repositories.
-      </div>
-    </div>
+    <section class="panel">
+      <div class="grid" id="repoGrid"></div>
+    </section>
   </div>
 
   <script>
+    const USER = "Jubair-Ahmed-Junjun";
     let mode = "deep";
-    const knowledge = [
-      {
-        keys: ["ml", "research", "full-stack", "stack", "connect", "bridge"],
-        steps: [
-          "1. Signal Extraction: Cross-referencing deep learning research (MRI brain tumor transfer learning, CNN-LSTM physiological emotion modeling) with web/application builds (face-recognition-web-app, ml-algo, eshop-app, telemedicineapp).",
-          "2. Trade-off Evaluation: Models only create real-world value when wrapped in reliable data pipelines and usable software interfaces.",
-          "3. Strategic Synthesis: Combines analytical rigor with end-to-end engineering execution."
-        ],
-        answer: "<strong>Deep Synthesis:</strong> Rather than treating machine learning and web engineering as separate silos, Junjun pairs analytical modeling (transfer learning, CNN-LSTM, computer vision) with full-stack development (React, Node.js, Express, MongoDB, PHP/Laravel) so intelligent models can live inside practical applications."
-      },
-      {
-        keys: ["data", "analyst", "msc", "intelligence", "techmart", "london"],
-        steps: [
-          "1. Credential & Role Mapping: Data Analyst at Techmart in London alongside an MSc in Data Intelligence (Canterbury Christ Church University) and B.Sc. (Hons) in CSE.",
-          "2. Analytical Lens: Emphasizes structured numeracy, empirical validation, and clear decision framing.",
-          "3. Impact Takeaway: Bridges statistical/data insight with technical implementation."
-        ],
-        answer: "<strong>Data Intelligence Edge:</strong> With an MSc in Data Intelligence and hands-on Data Analyst experience at Techmart in London, the focus is on turning noisy datasets and empirical patterns into clear, actionable decisions backed by strong software fundamentals."
-      },
-      {
-        keys: ["repo", "repositories", "project", "paper", "springer"],
-        steps: [
-          "1. Artifact Inventory: Reviewing face-recognition-web-app, ml-algo, eshop-app, telemedicineapp, datastructure-and-algorithm, and Springer research publications.",
-          "2. Pattern Recognition: Spans computer vision, classical/applied ML, e-commerce/healthcare web apps, and algorithmic foundations.",
-          "3. Summary: Demonstrates breadth across applied AI, software systems, and academic research."
-        ],
-        answer: "<strong>Repositories &amp; Research:</strong> Key artifacts include <code>face-recognition-web-app</code> and <code>ml-algo</code> for AI/vision, <code>eshop-app</code> and <code>telemedicineapp</code> for web applications, <code>datastructure-and-algorithm</code> for core CS foundations, and published research on MRI brain tumor classification and CNN-LSTM physiological emotion detection."
-      }
-    ];
+    let activeLens = "overview";
 
-    function setMode(nextMode) {
-      mode = nextMode;
+    let data = {
+      name: "Jubair Ahmed Junjun",
+      bio: "Data Analyst · MSc Data Intelligence · ML & Full-Stack",
+      company: "Techmart",
+      location: "London, UK",
+      portfolio: "https://jubairahmedjunjun.netlify.app/",
+      repos: [
+        { name: "face-recognition-web-app", url: "https://github.com/Jubair-Ahmed-Junjun/face-recognition-web-app", description: "Computer vision & face recognition", language: "Python" },
+        { name: "ml-algo", url: "https://github.com/Jubair-Ahmed-Junjun/ml-algo", description: "Applied machine learning models", language: "Python" },
+        { name: "eshop-app", url: "https://github.com/Jubair-Ahmed-Junjun/eshop-app", description: "Full-stack commerce platform", language: "PHP" },
+        { name: "telemedicineapp", url: "https://github.com/Jubair-Ahmed-Junjun/telemedicineapp", description: "Digital healthcare web app", language: "Web" },
+        { name: "datastructure-and-algorithm", url: "https://github.com/Jubair-Ahmed-Junjun/datastructure-and-algorithm", description: "Core algorithmic foundations", language: "Java" },
+        { name: "Springer Chapter", url: "https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12", description: "CNN-LSTM & MRI classification research", language: "Research" }
+      ],
+      ai: {
+        overview_steps: [
+          "1. Current Role: Data Analyst at Techmart (London) · MSc Data Intelligence · B.Sc. CSE.",
+          "2. Approach: Combines practical data analysis with machine learning and full-stack software."
+        ],
+        overview_reply: "I work as a Data Analyst at Techmart in London, pairing an MSc in Data Intelligence with hands-on machine learning and full-stack web development.",
+        research_steps: [
+          "1. Publications: MRI brain tumor transfer learning & CNN-LSTM physiological emotion modeling.",
+          "2. Goal: Turning signal and image models into useful everyday applications."
+        ],
+        research_reply: "My published work covers MRI brain tumor classification via transfer learning and physiological emotion detection using hybrid CNN-LSTM models.",
+        stack_steps: [
+          "1. Everyday Tools: Python, React, Node.js, Express, MongoDB, PHP/Laravel, and Java.",
+          "2. Focus: Clean architecture from raw data to user interface."
+        ],
+        stack_reply: "I work across Python and deep learning for data analysis, alongside React, Node.js, MongoDB, PHP/Laravel, and Java for web applications."
+      }
+    };
+
+    function renderHeaderAndRepos() {
+      document.title = data.name;
+      document.getElementById("nameEl").textContent = data.name;
+      document.getElementById("bioEl").textContent = `${data.bio} · ${data.company} · ${data.location}`;
+      document.getElementById("portfolioLink").href = data.portfolio;
+
+      document.getElementById("repoGrid").innerHTML = data.repos.slice(0, 6).map(r => `
+        <a class="item" href="${r.url}" target="_blank" rel="noopener">
+          <div class="item-top">
+            <span class="item-name">${r.name}</span>
+            <span class="item-lang">${r.language}</span>
+          </div>
+          <div class="item-desc">${r.description}</div>
+        </a>
+      `).join("");
+    }
+
+    function setMode(next) {
+      mode = next;
       document.getElementById("deepBtn").classList.toggle("active", mode === "deep");
-      document.getElementById("fastBtn").classList.toggle("active", mode === "fast");
-      runQuery();
+      document.getElementById("briefBtn").classList.toggle("active", mode === "brief");
+      renderInsight(activeLens);
     }
 
-    function ask(text) {
-      document.getElementById("promptInput").value = text;
-      runQuery();
+    function setLens(lens) {
+      activeLens = lens;
+      ["overview", "research", "stack"].forEach(l => {
+        document.getElementById(`lens-${l}`).classList.toggle("active", l === lens);
+      });
+      renderInsight(lens);
     }
 
-    function runQuery() {
-      const q = (document.getElementById("promptInput").value || "How do ML research and full-stack apps connect in Junjun’s work?").toLowerCase();
-      const match = knowledge.find(item => item.keys.some(k => q.includes(k))) || knowledge[0];
+    function renderInsight(lens) {
+      const steps = data.ai[`${lens}_steps`] || data.ai.overview_steps;
+      const reply = data.ai[`${lens}_reply`] || data.ai.overview_reply;
+      const traceEl = document.getElementById("traceEl");
 
-      document.getElementById("traceBox").style.display = mode === "deep" ? "block" : "none";
-      if (mode === "deep") {
-        document.getElementById("traceBox").innerHTML =
-          `<strong>Deep Thought Trace:</strong><br/>${match.steps.join("<br/>")}`;
+      traceEl.style.display = mode === "deep" ? "block" : "none";
+      traceEl.innerHTML = steps.join("<br/>");
+      document.getElementById("replyEl").textContent = reply;
+    }
+
+    function askCustom() {
+      const q = document.getElementById("promptInput").value.trim().toLowerCase();
+      if (!q) return;
+      if (q.includes("research") || q.includes("paper") || q.includes("springer") || q.includes("mri") || q.includes("cnn")) {
+        setLens("research");
+      } else if (q.includes("stack") || q.includes("tech") || q.includes("repo") || q.includes("code") || q.includes("skill")) {
+        setLens("stack");
+      } else {
+        setLens("overview");
       }
-      document.getElementById("outputBox").innerHTML = match.answer;
     }
 
-    runQuery();
+    async function syncLive() {
+      try {
+        const res = await fetch(`./profile-data.json?t=${Date.now()}`);
+        if (res.ok) {
+          const synced = await res.json();
+          data = { ...data, ...synced, ai: { ...data.ai, ...(synced.ai || {}) } };
+          document.getElementById("syncText").textContent = `Updated · ${synced.updated_at || "Live"}`;
+        }
+      } catch (_) {}
+
+      try {
+        const [uRes, rRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${USER}`),
+          fetch(`https://api.github.com/users/${USER}/repos?per_page=10&sort=pushed`)
+        ]);
+        if (uRes.ok) {
+          const u = await uRes.json();
+          if (u.name) data.name = u.name;
+          if (u.bio) data.bio = u.bio;
+          if (u.company) data.company = u.company.replace(/^@/, "");
+          if (u.location) data.location = u.location;
+          if (u.blog) data.portfolio = u.blog.startsWith("http") ? u.blog : `https://${u.blog}`;
+        }
+        if (rRes.ok) {
+          const repos = await rRes.json();
+          const clean = repos.filter(r => !r.fork && r.name !== USER).slice(0, 5);
+          if (clean.length) {
+            data.repos = [
+              ...clean.map(r => ({
+                name: r.name,
+                url: r.html_url,
+                description: r.description || "Repository",
+                language: r.language || "Code"
+              })),
+              { name: "Springer Chapter", url: "https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12", description: "CNN-LSTM & MRI classification research", language: "Research" }
+            ];
+          }
+        }
+      } catch (_) {}
+
+      renderHeaderAndRepos();
+      renderInsight(activeLens);
+    }
+
+    renderHeaderAndRepos();
+    renderInsight(activeLens);
+    syncLive();
   </script>
 </body>
 </html>
