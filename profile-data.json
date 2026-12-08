@@ -1,0 +1,59 @@
+{
+  "updated_at": "08 Dec 2026",
+  "name": "Jubair Ahmed Junjun",
+  "bio": "I'm drawn to ambitious, world-changing problems, wherever they may exist.",
+  "company": "youtube.com/c/JubairAhmedJunjun",
+  "location": "Chottagram.Bangladesh",
+  "portfolio": "https://jubairahmedjunjunuk.netlify.app/",
+  "repos": [
+    {
+      "name": "pairahmedjiko",
+      "url": "https://github.com/Jubair-Ahmed-Junjun/pairahmedjiko",
+      "description": "Repository",
+      "language": "HTML"
+    },
+    {
+      "name": "automation",
+      "url": "https://github.com/Jubair-Ahmed-Junjun/automation",
+      "description": "Repository",
+      "language": "HTML"
+    },
+    {
+      "name": "try_code",
+      "url": "https://github.com/Jubair-Ahmed-Junjun/try_code",
+      "description": "Repository",
+      "language": "HTML"
+    },
+    {
+      "name": "sokolponno.com",
+      "url": "https://github.com/Jubair-Ahmed-Junjun/sokolponno.com",
+      "description": "Repository",
+      "language": "HTML"
+    },
+    {
+      "name": "Jubair-Ahmed-Junjun.github.io",
+      "url": "https://github.com/Jubair-Ahmed-Junjun/Jubair-Ahmed-Junjun.github.io",
+      "description": "Meeeeeee",
+      "language": "HTML"
+    },
+    {
+      "name": "Springer Chapter",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-7597-3_12",
+      "description": "CNN-LSTM & MRI classification research",
+      "language": "Research"
+    }
+  ],
+  "ai": {
+    "synthesis": "Turning i'm drawn to ambitious, world-changing problems, wherever they may exist. at youtube.com/c/JubairAhmedJunjun into calm, reliable software.",
+    "overview_steps": [
+      "1. Current Role: I'm drawn to ambitious, world-changing problems, wherever they may exist. at youtube.com/c/JubairAhmedJunjun (Chottagram.Bangladesh).",
+      "2. Approach: Combining practical data work with machine learning and web software."
+    ],
+    "overview_reply": "I work at youtube.com/c/JubairAhmedJunjun in Chottagram.Bangladesh (I'm drawn to ambitious, world-changing problems, wherever they may exist.), pairing data intelligence with full-stack engineering.",
+    "stack_steps": [
+      "1. Everyday Tools: HTML, Python, ML, React.",
+      "2. Recent Projects: pairahmedjiko, automation, try_code."
+    ],
+    "stack_reply": "I build across HTML, Python, ML, React, Laravel, focusing on clean data workflows and web applications."
+  }
+}
