@@ -6,7 +6,7 @@
 # Jubair Ahmed Junjun
 
 <sub>`I'M DRAWN TO AMBITIOUS, WORLD-CHANGING PROBLEMS, WHEREVER THEY MAY EXIST.`</sub>  
-<sub>London, Uk · **youtube.com/c/JubairAhmedJunjun**</sub>
+<sub>London, Uk · ** Data Analyst, Techmart. **</sub>
 
 <br />
 
